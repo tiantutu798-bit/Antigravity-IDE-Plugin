@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "antigravity-ide-suite": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/sidecars/ide-suite/mcp-entry.mjs"
+      ],
+      "env": {
+        "AGY_IDE_PLUGIN_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

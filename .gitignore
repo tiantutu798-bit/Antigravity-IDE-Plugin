@@ -1,0 +1,15 @@
+# Local runtime state & user backups (never commit)
+backup/
+.runtime-data/
+*.log
+*.pid
+*.lock.json
+sidecars/nocturne-flux/config.json
+sidecars/nocturne-flux/*.log
+sidecars/nocturne-flux/.nocturne-flux.pid
+
+# OS & Node artifacts
+.DS_Store
+Thumbs.db
+node_modules/
+*.tmp

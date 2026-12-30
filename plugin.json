@@ -1,0 +1,14 @@
+{
+  "name": "antigravity-ide-plugin",
+  "displayName": "Antigravity IDE 插件",
+  "version": "1.0.0",
+  "description": "专为 Antigravity IDE (2.10.0+) 打造的独立全量汉化与墨曜流光美化插件：集成 100% 原生核心 NLS 补全与关于对话框修复、AI 侧边栏与扩展无损汉化、Nocturne Flux IDE 适配光学美化与宋体统一排版，与反重力桌面端插件完全隔离。",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/tiantutu798-bit/Antigravity-IDE-Plugin",
+  "repository": "https://github.com/tiantutu798-bit/Antigravity-IDE-Plugin",
+  "suggestedPrompts": [
+    "检查 Antigravity IDE 插件的汉化与美化运行状态",
+    "重新同步 Antigravity IDE 原生 100% 中文语言包",
+    "查看或调整 Antigravity IDE 墨曜流光外观配置"
+  ]
+}

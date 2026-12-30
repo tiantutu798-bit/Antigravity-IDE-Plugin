@@ -1,0 +1,68 @@
+/* ============================================================================
+ * Antigravity IDE 插件 · 窄侧边栏 (extensionView=true iframe) 专属适配修正层
+ * 仅在 html[data-agy-ide-sidebar="1"] 生效，确保 Nocturne Flux 墨曜流光
+ * 在 VS Code 嵌入式侧边栏中零偏移、零横向裁切、零交通灯留白冲突。
+ * ============================================================================ */
+
+html[data-agy-ide-sidebar="1"],
+html[data-agy-ide-sidebar="1"] body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* 1. 取消桌面端独立窗口 macOS 左上角红绿灯标题栏留白干扰 */
+html[data-agy-ide-sidebar="1"] .agy-shell {
+  padding-top: 0 !important;
+}
+
+/* 2. 窄侧边栏下模型选择器弹窗与浮层自适应宽度，避免被侧栏边缘裁切 */
+html[data-agy-ide-sidebar="1"] [role="menu"],
+html[data-agy-ide-sidebar="1"] [role="listbox"],
+html[data-agy-ide-sidebar="1"] [data-radix-popper-content-wrapper] {
+  max-width: calc(100vw - 14px) !important;
+}
+
+html[data-agy-ide-sidebar="1"] [data-radix-popper-content-wrapper] > * {
+  max-width: calc(100vw - 14px) !important;
+  box-sizing: border-box !important;
+}
+
+/* 3. 主输入框卡片：保证暖金琥珀 0.6px 亮丝外轮廓在窄侧栏内完整呈现不被裁边 */
+html[data-agy-ide-sidebar="1"] [data-testid="agent-input-box"] {
+  padding-left: 6px;
+  padding-right: 6px;
+  box-sizing: border-box;
+}
+
+html[data-agy-ide-sidebar="1"] .surface-composer-card {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 4. 窄侧栏下流光刻度尺紧贴左侧边缘，缩小热区避免挡住对话正文文字 */
+@media (max-width: 620px) {
+  html[data-agy-ide-sidebar="1"] .ag-cs-nav-rail,
+  html[data-agy-ide-sidebar="1"] [data-ag-nav-rail="1"] {
+    left: 1px !important;
+    width: 14px !important;
+  }
+
+  /* 侧栏抽屉宽度自适应，确保展开对话列表时不挤压主区域 */
+  html[data-agy-ide-sidebar="1"] [role="dialog"] [role="navigation"][aria-label="Sidebar"],
+  html[data-agy-ide-sidebar="1"] [role="dialog"] [role="navigation"][aria-label="侧边栏"] {
+    max-width: min(290px, 86vw) !important;
+  }
+}
+
+/* 5. 确保顶部极夜丝幕与底部柔雾纯装饰不拦截侧边栏滚动或点击 */
+html[data-agy-ide-sidebar="1"] canvas[data-ag-prism],
+html[data-agy-ide-sidebar="1"] [data-ag-prism-ambient="1"] {
+  pointer-events: none !important;
+}
+
+/* 6. 强化中文与英文混排在 Songti SC 宋体下的行高与清晰度 */
+html[data-agy-ide-sidebar="1"] [data-testid="planner-response-text"],
+html[data-agy-ide-sidebar="1"] [data-testid="user-message-content"] {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
